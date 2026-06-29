@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DeoVR — Step inside every frame. The most powerful VR video player.</title>
+<meta name="description" content="DeoVR is the free VR video player for streaming on any platform. The best 4K, 6K, 8K, 3D, 180 and 360 VR experience — with head tracking and full playback control." />
+<meta name="theme-color" content="#05060b" />
+<meta property="og:title" content="DeoVR — The most powerful VR video player" />
+<meta property="og:description" content="Free VR video player for every headset. Any format, any source, full control." />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+<!-- soft grainy gradient background -->
+<div class="bg" aria-hidden="true">
+  <div class="bg__mesh"></div>
+  <div class="bg__veil"></div>
+  <div class="bg__grain"></div>
+</div>
+<div class="scroll-progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="https://deovr.com/" aria-label="DeoVR home">
+      <svg class="brand__mark" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="g-logo" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff7a18"/>
+            <stop offset="1" stop-color="#ff2d55"/>
+          </linearGradient>
+        </defs>
+        <rect x="1.5" y="1.5" width="29" height="29" rx="9" fill="none" stroke="url(#g-logo)" stroke-width="2.2"/>
+        <path d="M13 10.5 L22 16 L13 21.5 Z" fill="url(#g-logo)"/>
+      </svg>
+      <span class="brand__word">DEO<span>VR</span></span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="https://deovr.com/videos">Videos</a>
+      <a href="https://deovr.com/categories">Categories</a>
+      <a href="#features">Features</a>
+      <a href="https://deovr.com/app/doc">Docs</a>
+      <a href="https://deovr.com/releasenotes">Release&nbsp;Notes</a>
+    </nav>
+
+    <div class="nav__actions">
+      <div class="viewtoggle" id="viewtoggle" role="tablist" aria-label="Choose audience">
+        <span class="viewtoggle__pill" aria-hidden="true"></span>
+        <button class="viewtoggle__btn is-active" data-view="user" role="tab" aria-selected="true">Users</button>
+        <button class="viewtoggle__btn" data-view="dev" role="tab" aria-selected="false">Developers</button>
+      </div>
+      <a class="btn btn--ghost" href="https://deovr.com/user/login?referer=%2F%2Fdeovr.com%2Fapp">Sign&nbsp;in</a>
+      <a class="btn btn--solid only-user" href="#download">Get the app</a>
+      <a class="btn btn--solid only-dev" href="#dev-how">Get the snippet</a>
+    </div>
+
+    <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav__mobile" id="navMobile">
+    <a href="https://deovr.com/videos">Videos</a>
+    <a href="https://deovr.com/categories">Categories</a>
+    <a href="#features">Features</a>
+    <a href="https://deovr.com/app/doc">Docs</a>
+    <a href="https://deovr.com/releasenotes">Release Notes</a>
+    <a href="https://deovr.com/user/login?referer=%2F%2Fdeovr.com%2Fapp">Sign in</a>
+    <a class="btn btn--solid" href="#download">Get the app</a>
+  </div>
+</header>
+
+<main id="smooth-content">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero__media" aria-hidden="true">
+    <video class="hero__video only-user" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg">
+      <source src="assets/video/hero.webm" type="video/webm" />
+      <source src="assets/video/hero.mp4" type="video/mp4" />
+    </video>
+    <video class="hero__video only-dev" muted loop playsinline preload="auto" poster="assets/img/dev-hero-poster.jpg">
+      <source src="assets/video/dev-hero.webm" type="video/webm" />
+      <source src="assets/video/dev-hero.mp4" type="video/mp4" />
+    </video>
+    <div class="hero__scrim"></div>
+  </div>
+
+  <div class="container hero__inner">
+    <div class="hero__copy only-user">
+      <p class="hero__over">FREE VR VIDEO PLAYER · EVERY HEADSET</p>
+      <h1 class="hero__display">
+        <span class="line">Stop watching VR.</span>
+        <span class="line">Step inside it.</span>
+      </h1>
+      <p class="hero__sub">
+        DeoVR is the free player that turns any video — any format, any source —
+        into a head-tracked 8K world in 180° and 360°. On every headset.
+      </p>
+      <div class="hero__cta">
+        <a class="btn btn--solid btn--lg" href="#download">
+          Download free
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--outline btn--lg" href="#showcase">Watch it in action</a>
+      </div>
+      <p class="hero__micro">★★★★★ on Steam · 51,900+ VR videos · No account needed</p>
+    </div>
+
+    <div class="hero__copy only-dev">
+      <p class="hero__over">FOR DEVELOPERS · DECENTRALIZED VR PLATFORM</p>
+      <h1 class="hero__display">
+        <span class="line">Your VR video.</span>
+        <span class="line">Every headset. One link.</span>
+      </h1>
+      <p class="hero__sub">
+        Host your video anywhere. Add one <em>Open&nbsp;in&nbsp;DeoVR</em> link and it streams
+        natively in 8K, 180° and 360° on every major headset — formats detected
+        automatically. Free, with no revenue share.
+      </p>
+      <div class="hero__cta">
+        <a class="btn btn--solid btn--lg" href="#dev-how">
+          Get the snippet
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--outline btn--lg" href="https://deovr.com/app/doc">Read the docs</a>
+      </div>
+      <p class="hero__micro">Deep links · JSON video spec · auto format recognition · no fees</p>
+    </div>
+  </div>
+
+  <div class="hero__scrollcue" aria-hidden="true">
+    <span>Scroll to dive in</span>
+    <i></i>
+  </div>
+</section>
+
+<!-- ============ IMMERSIVE SHOWCASE (pinned editorial) ============ -->
+<section class="showcase only-user" id="showcase">
+  <div class="showcase__sticky">
+    <div class="container">
+      <p class="kicker reveal">An interactive picture</p>
+      <h2 class="editorial" data-words>
+        Not a window.<br/><span class="grad">A world you can move through.</span>
+      </h2>
+      <p class="showcase__lead reveal" data-delay="120">
+        Every video becomes a space — light, depth and motion wrapping around you.
+        DeoVR renders it with cinema-grade clarity, then hands you the controls.
+      </p>
+    </div>
+    <div class="showcase__floats" aria-hidden="true">
+      <span class="floaty" data-speed="0.4">8K</span>
+      <span class="floaty" data-speed="-0.6">180°</span>
+      <span class="floaty" data-speed="0.8">360°</span>
+      <span class="floaty" data-speed="-0.3">3D</span>
+      <span class="floaty" data-speed="0.55">120 fps</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLATFORM STRIP ============ -->
+<section class="strip" aria-label="Supported platforms">
+  <div class="container">
+    <p class="strip__label">Runs natively on</p>
+    <div class="strip__logos reveal">
+      <span>Meta Quest 3 / 3s</span><i></i>
+      <span>Apple Vision Pro</span><i></i>
+      <span>Pico 4 / 4 Ultra</span><i></i>
+      <span>HTC VIVE</span><i></i>
+      <span>Windows Mixed Reality</span><i></i>
+      <span>Samsung Galaxy XR</span><i></i>
+      <span>Steam</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="features only-user" id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">The Swiss Army knife of VR players</p>
+      <h2 class="editorial-sm">Everything you need to play it your way</h2>
+      <p class="section-sub">Any format, any source, any adjustment. DeoVR hands you studio-grade control without the complexity.</p>
+    </div>
+
+    <div class="rows">
+      <article class="row reveal">
+        <span class="row__no">01</span>
+        <h3 class="row__title">Built-in A–B loop</h3>
+        <p class="row__desc">Mark two points and replay your favourite moments again and again — perfectly, hands-free.</p>
+      </article>
+      <article class="row reveal">
+        <span class="row__no">02</span>
+        <h3 class="row__title">Stream from anywhere</h3>
+        <p class="row__desc">Copy any video address to your clipboard and hit “Stream” once in VR. That’s the whole workflow.</p>
+      </article>
+      <article class="row reveal">
+        <span class="row__no">03</span>
+        <h3 class="row__title">Switch back-ends</h3>
+        <p class="row__desc">Media Foundation stalling? Drop in a codec pack and run DirectShow to max out your GPU.</p>
+      </article>
+      <article class="row reveal">
+        <span class="row__no">04</span>
+        <h3 class="row__title">Rich colour settings</h3>
+        <p class="row__desc">Contrast, brightness, saturation, hue and sharpness — dial in less-than-ideal footage to look its best.</p>
+      </article>
+      <article class="row reveal">
+        <span class="row__no">05</span>
+        <h3 class="row__title">Precise adjustments</h3>
+        <p class="row__desc">Horizontal and vertical offset, zoom, tilt, height and more — align any source to your eyes exactly.</p>
+      </article>
+      <article class="row reveal">
+        <span class="row__no">06</span>
+        <h3 class="row__title">Transformable UI</h3>
+        <p class="row__desc">Reposition, pin, hide and drag panels around the scene to build the interface that suits you.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AUTO-RECOGNITION ============ -->
+<section class="autorec only-user" id="formats">
+  <div class="container">
+    <p class="kicker">It just works</p>
+    <h2 class="autorec__head">Name the file.<br/>DeoVR sets it up.</h2>
+    <p class="autorec__lead">Drop a few markers into the filename and the player detects projection, stereo layout and spatial audio on its own — no menus, no setup, no guesswork.</p>
+
+    <p class="autorec__file">Beach<b>_FB360</b><b>_SBS</b><b>_180</b>.mkv</p>
+
+    <div class="autorec__out">
+      <span>180°</span>
+      <span>Side-by-side 3D</span>
+      <span>Spatial audio</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPECS LINE ============ -->
+<section class="specline only-user" aria-label="Capabilities">
+  <div class="container specline__row reveal">
+    <span><b>4K·6K·8K</b> Resolution</span>
+    <span><b>180°·360°</b> Field of view</span>
+    <span><b>3D</b> True stereo depth</span>
+    <span><b>120fps</b> Ultra-smooth</span>
+    <span><b>Head tracking</b> Locked to you</span>
+    <span><b>Passthrough</b> Mixed reality</span>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="reviews only-user">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">What people say</p>
+      <h2 class="editorial-sm">Loved by VR enthusiasts</h2>
+    </div>
+    <div class="quotes">
+      <figure class="quote reveal">
+        <blockquote>“Completely free, and the best VR video player I have tried. I’ve tried pretty much all the other ones — none work as well or as easily as this.”</blockquote>
+        <figcaption><span class="quote__stars">★★★★★</span> penguinjones85 · Steam</figcaption>
+      </figure>
+      <figure class="quote reveal" data-delay="80">
+        <blockquote>“Best VR player I’ve tried and I’ve tried a lot. The head tracking is amazing. Wasn’t expecting much because it was free, but it’s now the best player I have.”</blockquote>
+        <figcaption><span class="quote__stars">★★★★★</span> stoney0713 · Steam</figcaption>
+      </figure>
+      <figure class="quote reveal" data-delay="160">
+        <blockquote>“Definitely the VR media viewer to have. Far more flexible, plays the MKV files others can’t, and the colour control is invaluable. Works brilliantly with my Samsung Odyssey.”</blockquote>
+        <figcaption><span class="quote__stars">★★★★★</span> bblindstrom · Steam</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section class="download only-user" id="download">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">Don’t think twice</p>
+      <h2 class="editorial-sm">Download free. Any platform.</h2>
+      <p class="section-sub">Pick your headset and get immersed in minutes.</p>
+    </div>
+
+    <div class="dl-primary reveal">
+      <a class="btn btn--solid btn--lg" href="https://www.oculus.com/experiences/quest/2382576078453818/">Download free</a>
+      <p class="dl-primary__note">Free forever · no account needed</p>
+    </div>
+
+    <ul class="dl-list reveal" data-delay="80">
+      <li><a href="https://vr.meta.me/s/qwmNAuJI8c8CxkL"><span class="dl-list__plat">Meta Quest 3 / 3s</span><span class="dl-list__tag">Hyper</span><span class="dl-list__go">Meta Store →</span></a></li>
+      <li><a href="https://apps.apple.com/us/app/deovr-hyper-vr-videos/id6746857675"><span class="dl-list__plat">Apple Vision Pro</span><span class="dl-list__tag">Hyper</span><span class="dl-list__go">App Store →</span></a></li>
+      <li><a href="https://store-global.picoxr.com/global/detail/1/7093170485210398725?utm_source=official"><span class="dl-list__plat">Pico 4 / 4 Ultra</span><span class="dl-list__tag">Official</span><span class="dl-list__go">Pico Store →</span></a></li>
+      <li><a href="http://store.steampowered.com/app/837380/DeoVR_Video_Player/"><span class="dl-list__plat">HTC VIVE · Windows Mixed Reality</span><span class="dl-list__tag">PC VR</span><span class="dl-list__go">Steam →</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.deovr.hub&hl=en"><span class="dl-list__plat">Samsung Galaxy XR</span><span class="dl-list__tag">Android</span><span class="dl-list__go">Google Play →</span></a></li>
+      <li><a href="https://sidequestvr.com/app/43404"><span class="dl-list__plat">Quest · Pico via SideQuest</span><span class="dl-list__tag">Sideload</span><span class="dl-list__go">SideQuest →</span></a></li>
+      <li><a href="https://deovr.com/"><span class="dl-list__plat">Apple Vision Pro — in browser</span><span class="dl-list__tag">Web</span><span class="dl-list__go">Open in Safari →</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA (user) ============ -->
+<section class="finale only-user">
+  <div class="container finale__inner reveal">
+    <h2 class="editorial">Over 51,900 videos for your headset.<br/><span class="grad">Your VR cinema is one tap away.</span></h2>
+    <div class="finale__cta">
+      <a class="btn btn--solid btn--lg" href="#download">Download DeoVR free</a>
+      <a class="btn btn--outline btn--lg" href="https://deovr.com/user/register">Create an account</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEV · HOW IT WORKS ============ -->
+<section class="dev-how only-dev" id="dev-how">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">Integrate in minutes</p>
+      <h2 class="editorial-sm">Three steps to VR playback</h2>
+      <p class="section-sub">No SDK to wire up, no player to maintain. Host the file, add one link, and DeoVR handles playback on every headset.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <span class="step__no">01</span>
+        <div class="step__body">
+          <h3>Host your video</h3>
+          <p>Serve the file from your own server or CDN. Encode mode markers into the filename — DeoVR reads them to set projection, stereo and audio automatically.</p>
+          <pre class="code"><code><span class="c-dim">/videos/</span>vacation<span class="c-acc">_FB360_SBS_180</span>.mkv</code></pre>
+        </div>
+      </article>
+      <article class="step reveal" data-delay="80">
+        <span class="step__no">02</span>
+        <div class="step__body">
+          <h3>Add an “Open in DeoVR” link</h3>
+          <p>Drop a single anchor on your page. Tapping it hands the stream to DeoVR — no embed, no SDK.</p>
+          <pre class="code"><code><span class="c-tag">&lt;a</span> <span class="c-attr">href</span>=<span class="c-str">"deovr://stream?url=</span>
+<span class="c-str">  https://cdn.you.com/vacation_FB360_SBS_180.mkv"</span><span class="c-tag">&gt;</span>
+  Open in DeoVR
+<span class="c-tag">&lt;/a&gt;</span></code></pre>
+        </div>
+      </article>
+      <article class="step reveal" data-delay="160">
+        <span class="step__no">03</span>
+        <div class="step__body">
+          <h3>It plays everywhere</h3>
+          <p>DeoVR opens on Quest, Vision Pro, Pico, VIVE and more, detects the format and streams in up to 8K — head-tracked, with spatial audio.</p>
+          <pre class="code"><code><span class="c-dim">// resolved automatically</span>
+{ <span class="c-attr">projection</span>: <span class="c-str">"180"</span>, <span class="c-attr">stereo</span>: <span class="c-str">"sbs"</span>, <span class="c-attr">audio</span>: <span class="c-str">"fb360"</span> }</code></pre>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEV · WHY ============ -->
+<section class="dev-why only-dev">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">Why build on DeoVR</p>
+      <h2 class="editorial-sm">The playback layer, handled for you</h2>
+    </div>
+    <div class="rows">
+      <article class="row reveal"><span class="row__no">01</span><h3 class="row__title">Universal headset reach</h3><p class="row__desc">One link plays on Quest, Vision Pro, Pico, VIVE, Galaxy XR and Steam — you build once.</p></article>
+      <article class="row reveal"><span class="row__no">02</span><h3 class="row__title">Automatic format recognition</h3><p class="row__desc">Filename markers set projection, stereo layout and spatial audio. No configuration on your side.</p></article>
+      <article class="row reveal"><span class="row__no">03</span><h3 class="row__title">No fees, no revenue share</h3><p class="row__desc">Free to integrate. You keep your audience, your hosting and your money.</p></article>
+      <article class="row reveal"><span class="row__no">04</span><h3 class="row__title">Robust playback</h3><p class="row__desc">Multiple back-ends and codecs — it plays the files other players choke on.</p></article>
+      <article class="row reveal"><span class="row__no">05</span><h3 class="row__title">Deep links + JSON spec</h3><p class="row__desc">A simple URL scheme plus a documented JSON video descriptor for richer scenes.</p></article>
+      <article class="row reveal"><span class="row__no">06</span><h3 class="row__title">Spatial audio</h3><p class="row__desc">FB360 ambisonics supported out of the box for true positional sound.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEV · LIVE DEEP-LINK ============ -->
+<section class="dev-demo only-dev" id="dev-demo">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">Try it now</p>
+      <h2 class="editorial-sm">Generate an Open-in-DeoVR link</h2>
+      <p class="section-sub">Paste a video URL — we’ll build the deep link your page needs.</p>
+    </div>
+    <div class="linkgen reveal">
+      <label class="linkgen__label" for="linkUrl">Video URL</label>
+      <input id="linkUrl" type="url" inputmode="url" spellcheck="false"
+        placeholder="https://cdn.you.com/vacation_FB360_SBS_180.mkv"
+        value="https://cdn.you.com/vacation_FB360_SBS_180.mkv" />
+      <div class="linkgen__out">
+        <code id="linkOut">deovr://stream?url=https://cdn.you.com/vacation_FB360_SBS_180.mkv</code>
+        <button class="btn btn--outline" id="linkCopy" type="button">Copy</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEV · DOCS BAND ============ -->
+<section class="dev-docs only-dev">
+  <div class="container dev-docs__row">
+    <a class="dev-doc reveal" href="https://deovr.com/app/doc"><span>Documentation</span><span class="dev-doc__go">Read →</span></a>
+    <a class="dev-doc reveal" data-delay="60" href="https://deovr.com/app/doc"><span>JSON video spec</span><span class="dev-doc__go">View →</span></a>
+    <a class="dev-doc reveal" data-delay="120" href="https://deovr.com/releasenotes"><span>Release notes</span><span class="dev-doc__go">Open →</span></a>
+    <a class="dev-doc reveal" data-delay="180" href="https://forum.deovr.com/"><span>Developer forum</span><span class="dev-doc__go">Join →</span></a>
+  </div>
+</section>
+
+<!-- ============ DEV · FINAL CTA ============ -->
+<section class="finale only-dev">
+  <div class="container finale__inner reveal">
+    <h2 class="editorial">Ship VR video to every headset.<br/><span class="grad">Start streaming — free.</span></h2>
+    <div class="finale__cta">
+      <a class="btn btn--solid btn--lg" href="https://deovr.com/app/doc">Read the docs</a>
+      <a class="btn btn--outline btn--lg" href="#dev-demo">Generate a link</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a class="brand" href="https://deovr.com/">
+        <svg class="brand__mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="29" height="29" rx="9" fill="none" stroke="url(#g-logo)" stroke-width="2.2"/>
+          <path d="M13 10.5 L22 16 L13 21.5 Z" fill="url(#g-logo)"/>
+        </svg>
+        <span class="brand__word">DEO<span>VR</span></span>
+      </a>
+      <p>The most robust and simple VR video player. Free, on every platform.</p>
+      <div class="footer__social">
+        <a href="https://discord.gg/VzYZR2Tjdm" aria-label="Discord">Discord</a>
+        <a href="https://www.reddit.com/r/DeoVR" aria-label="Reddit">Reddit</a>
+        <a href="https://twitter.com/DeoVRplayer" aria-label="X">X</a>
+        <a href="https://instagram.com/deo.v.r" aria-label="Instagram">Instagram</a>
+      </div>
+    </div>
+    <div class="footer__col">
+      <h4>Product</h4>
+      <a href="https://deovr.com/videos">Videos</a>
+      <a href="https://deovr.com/photos">Photos</a>
+      <a href="https://deovr.com/app">VR Video App</a>
+      <a href="https://deovr.com/videos/premium">Premium</a>
+      <a href="https://drive.deovr.com/">Drive Beta</a>
+    </div>
+    <div class="footer__col">
+      <h4>Developers</h4>
+      <a href="https://deovr.com/app?type=developer">For developers</a>
+      <a href="https://deovr.com/app/doc">Documentation</a>
+      <a href="https://deovr.com/releasenotes">Release notes</a>
+      <a href="https://forum.deovr.com/">Forum</a>
+      <a href="https://deovr.com/blog">Blog</a>
+    </div>
+    <div class="footer__col">
+      <h4>Company</h4>
+      <a href="https://deovr.com/pages/about">About us</a>
+      <a href="https://infomediji.com/careers">Careers</a>
+      <a href="https://deovr.com/pages/brandassets">Brand assets</a>
+      <a href="https://deovr.com/pages/contact">Contact</a>
+    </div>
+    <div class="footer__col">
+      <h4>Legal</h4>
+      <a href="https://deovr.com/pages/privacy">Privacy Policy</a>
+      <a href="https://deovr.com/pages/terms">Terms of Use</a>
+      <a href="https://deovr.com/pages/aup">Acceptable Use</a>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© 2026 DeoVR. Concept redesign prototype — not affiliated with the live site.</span>
+    <span>Built with AI vibe-coding</span>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
